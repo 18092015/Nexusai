@@ -3,29 +3,168 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Nexus AI</title>
+  <title>Nexus AI — Intelligent Workspace</title>
   <style>
-    html, body {
+    * {
+      box-sizing: border-box;
       margin: 0;
       padding: 0;
-      height: 100%;
-      width: 100%;
-      overflow: hidden;
-      background-color: #090d16;
     }
+
+    body, html {
+      width: 100%;
+      height: 100%;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: radial-gradient(circle at top, #131b2e 0%, #090d16 100%);
+      color: #ffffff;
+      overflow: hidden;
+    }
+
+    /* Tela inicial */
+    #landing-screen {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+      padding: 24px;
+      text-align: center;
+      transition: opacity 0.3s ease;
+    }
+
+    .badge {
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      color: #38bdf8;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 20px;
+      letter-spacing: 0.5px;
+    }
+
+    h1 {
+      font-size: clamp(2.5rem, 6vw, 4rem);
+      font-weight: 800;
+      letter-spacing: -1px;
+      margin-bottom: 16px;
+      background: linear-gradient(90deg, #38bdf8, #e879f9, #818cf8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    p {
+      max-width: 540px;
+      color: #94a3b8;
+      font-size: 1.1rem;
+      line-height: 1.6;
+      margin-bottom: 36px;
+    }
+
+    .launch-btn {
+      background: linear-gradient(90deg, #06b6d4, #d946ef);
+      color: #ffffff;
+      border: none;
+      padding: 16px 36px;
+      border-radius: 999px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 0 25px rgba(217, 70, 239, 0.35);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .launch-btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 35px rgba(56, 189, 248, 0.5);
+    }
+
+    .launch-btn:active {
+      transform: scale(0.98);
+    }
+
+    /* Container do App em Tela Cheia */
+    #app-container {
+      display: none;
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      background: #090d16;
+      z-index: 999;
+    }
+
     iframe {
       width: 100%;
       height: 100%;
       border: none;
       display: block;
     }
+
+    /* Botão discreto para voltar (opcional) */
+    #close-btn {
+      position: fixed;
+      top: 12px;
+      right: 16px;
+      z-index: 1000;
+      background: rgba(15, 23, 42, 0.8);
+      color: #94a3b8;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      cursor: pointer;
+      backdrop-filter: blur(6px);
+      transition: color 0.2s, border-color 0.2s;
+    }
+
+    #close-btn:hover {
+      color: #ffffff;
+      border-color: #38bdf8;
+    }
   </style>
 </head>
 <body>
-  <iframe 
-    src="https://nexusianow.lovable.app" 
-    allow="camera; microphone; fullscreen; clipboard-read; clipboard-write"
-    title="Nexus AI">
-  </iframe>
+
+  <!-- Tela Inicial -->
+  <div id="landing-screen">
+    <div class="badge">AI ASSISTANT & MEDIA STUDIO</div>
+    <h1>NEXUS AI</h1>
+    <p>Access smart conversations, image generation, and video creation in one unified workspace.</p>
+    <button class="launch-btn" onclick="openNexus()">Launch Nexus AI →</button>
+  </div>
+
+  <!-- Tela Cheia do Nexus AI -->
+  <div id="app-container">
+    <button id="close-btn" onclick="closeNexus()">✕ Back</button>
+    <iframe 
+      id="nexus-frame"
+      src="" 
+      allow="camera; microphone; fullscreen; clipboard-read; clipboard-write"
+      title="Nexus AI">
+    </iframe>
+  </div>
+
+  <script>
+    const APP_URL = "https://nexusianow.lovable.app";
+
+    function openNexus() {
+      const container = document.getElementById("app-container");
+      const iframe = document.getElementById("nexus-frame");
+      
+      // Carrega a URL apenas quando o botão é clicado
+      if (!iframe.src || iframe.src === window.location.href) {
+        iframe.src = APP_URL;
+      }
+      
+      container.style.display = "block";
+    }
+
+    function closeNexus() {
+      document.getElementById("app-container").style.display = "none";
+    }
+  </script>
+
 </body>
 </html>
